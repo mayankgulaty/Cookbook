@@ -55,6 +55,13 @@
             <version>2.11.0</version>
         </dependency>
 
+        <!-- Snowflake JDBC Driver (optional - for database operations) -->
+        <dependency>
+            <groupId>net.snowflake</groupId>
+            <artifactId>snowflake-jdbc</artifactId>
+            <version>3.14.4</version>
+        </dependency>
+
         <!-- JUnit for testing -->
         <dependency>
             <groupId>org.junit.jupiter</groupId>

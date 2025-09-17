@@ -87,6 +87,23 @@ public class ConfigLoader {
     }
     
     /**
+     * Creates Snowflake database configuration from properties
+     * 
+     * @return SnowflakeConfig for database operations
+     */
+    public SnowflakeConfig getSnowflakeConfig() {
+        return new SnowflakeConfig(
+            getProperty("snowflake.account"),
+            getProperty("snowflake.user"),
+            getProperty("snowflake.password"),
+            getProperty("snowflake.warehouse"),
+            getProperty("snowflake.database"),
+            getProperty("snowflake.schema"),
+            getProperty("snowflake.role", "PUBLIC")
+        );
+    }
+    
+    /**
      * Gets a property value with default fallback
      * 
      * @param key Property key

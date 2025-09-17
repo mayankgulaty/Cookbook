@@ -1,4 +1,7 @@
 /workspace/src/main/java/com/example/s3transfer/S3TransferExample.java
+/workspace/src/main/java/com/example/s3transfer/SnowflakeService.java
+/workspace/src/main/java/com/example/s3transfer/SnowflakeConfig.java
+/workspace/src/main/java/com/example/s3transfer/EnhancedS3SnowflakeApplication.java
 /workspace/src/main/java/com/example/s3transfer/S3Config.java
 /workspace/src/main/java/com/example/s3transfer/S3FileTransferService.java
 /workspace/src/main/java/com/example/s3transfer/S3FileTransferApplication.java

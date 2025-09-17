@@ -17,7 +17,7 @@ import java.net.URI;
 /**
  * Service class for transferring files between IBM S3 and Snowflake S3 buckets
  */
-public class S3FileTransferService {
+public class S3FileTransferService implements AutoCloseable {
     
     private static final Logger logger = LoggerFactory.getLogger(S3FileTransferService.class);
     
@@ -208,6 +208,7 @@ public class S3FileTransferService {
     /**
      * Closes the S3 clients
      */
+    @Override
     public void close() {
         if (ibmS3Client != null) {
             ibmS3Client.close();

@@ -19,7 +19,7 @@ dateandgenre.toDF().registerTempTable("DateAndGenre")
 case class MovieDate(Line: String, myCount: Int)
 
 val countdate = input.map(line => line.split(";")).map(s => (s(0),1))
-countdate.toDF().registerTempTable("countdate")
+countdate.toDF("myDate", "count").registerTempTable("countdate")
 
 val reduceddate = countdate.reduceByKey((a,b) => a + b).map(s => MovieDate(s._1,s._2))
 
@@ -27,7 +27,7 @@ reduceddate.toDF().registerTempTable("MovieDate")
 
 //flatten every word into a new line in the RDD
 val flatmappedinput = input.flatMap(line => line.split(";") )
-flatmappedinput.toDF().registerTempTable("flatinput")
+flatmappedinput.toDF("value").registerTempTable("flatinput")
 
 // read input directly to dataframe
 val inputasdf = spark.read.format("csv").option("header", "true").option("delimiter", ";").load("/notebook/Movies.txt")
